@@ -2,12 +2,82 @@
 
 profile:
   store-selected: true
+  store-fake-ip: false
 
-# 苹果生态防断流与极速直连优化
+# 苹果生态防断流 & 国内高频软件真实 IP 极速直连优化
 dns:
   fake-ip-filter:
+  - '*.lan'
+  - '*.local'
+  - '*.direct'
+  - 'captive.apple.com'
+  - '*.msftconnecttest.com'
+  - '*.msftncsi.com'
+  - 'stun.*'
   - '*.push.apple.com'
-  - courier.push.apple.com
+  - 'courier.push.apple.com'
+  - 'init.push.apple.com'
+  # 苹果 Find My / 定位 / 地图直连子域 / 天气小组件 (严格避开 gspe1-ssl.ls.apple.com 与 gateway/mask.icloud.com 等 Siri AI 端点)
+  - 'fmipmobile.icloud.com'
+  - 'fmfmobile.icloud.com'
+  - '*.fmip.icloud.com'
+  - '*.fmf.icloud.com'
+  - '*.icloud.com.cn'
+  - 'findmy.apple.com'
+  - 'gs-loc.apple.com'
+  - 'gs-loc-cn.apple.com'
+  - 'cl1.apple.com'
+  - 'cl2.apple.com'
+  - 'cl3.apple.com'
+  - 'cl4.apple.com'
+  - 'cl5.apple.com'
+  - '*.apple-mapkit.com'
+  - '*.autonavi.com'
+  - '*.amap.com'
+  - 'gsp-ssl.ls.apple.com'
+  - 'gsp10-ssl.ls.apple.com'
+  - 'gspe19-cn-ssl.ls.apple.com'
+  - 'gspe35-ssl.ls.apple.com'
+  - 'gspe79-cn-ssl.ls.apple.com'
+  - 'gsp-ssl.ls-apple.com.akadns.net'
+  - 'weather-data.apple.com'
+  - 'weather-analytics-events.apple.com'
+  - 'weather-map.apple.com'
+  - 'weather-map2.apple.com'
+  - 'weather-edge.apple.com'
+  - 'stocks-data-service.apple.com'
+  - '*.weixin.qq.com'
+  - '*.wx.qq.com'
+  - '*.weixin.com'
+  - '*.wechat.com'
+  - '*.servicewechat.com'
+  - '*.qpic.cn'
+  - '*.qlogo.cn'
+  - '*.tenpay.com'
+  - '*.wechatpay.cn'
+  - '*.qq.com'
+  - '*.gtimg.cn'
+  - '*.gtimg.com'
+  - '*.douyin.com'
+  - '*.douyincdn.com'
+  - '*.douyinpic.com'
+  - '*.douyinvod.com'
+  - '*.byteimg.com'
+  - '*.alipay.com'
+  - '*.alipayobjects.com'
+  - '*.taobao.com'
+  - '*.tmall.com'
+  - '*.alicdn.com'
+  - '*.xiaohongshu.com'
+  - '*.xhscdn.com'
+  - '*.bilibili.com'
+  - '*.hdslb.com'
+  - '*.weibo.com'
+  - '*.sinaimg.cn'
+  - '*.zhihu.com'
+  - '*.jd.com'
+  - '*.meituan.com'
+  - '*.pinduoduo.com'
 
 tun:
   route-exclude-address:
@@ -202,8 +272,11 @@ rules:
 # ==================== 🍎 苹果推送 (APNs) & iMessage & Apple 专用网段强制直连 ====================
 - DOMAIN-SUFFIX,push.apple.com,DIRECT
 - DOMAIN-SUFFIX,push-apple.com.akadns.net,DIRECT
+- DOMAIN,courier.push.apple.com,DIRECT
+- DOMAIN,init.push.apple.com,DIRECT
 - DOMAIN-SUFFIX,ess.apple.com,DIRECT
 - DST-PORT,5223,DIRECT
+- DST-PORT,2197,DIRECT
 - IP-CIDR,17.0.0.0/8,DIRECT,no-resolve
 
 # ==================== 📅 Apple 日历 (CalDAV) / 通讯录 / iCloud 邮箱直连 (解决 SSL 与连线问题) ====================
@@ -231,8 +304,42 @@ rules:
 - DOMAIN-SUFFIX,hotmail.com,🔰 选择节点
 - DOMAIN-SUFFIX,msn.com,🔰 选择节点
 - DOMAIN-KEYWORD,outlook,🔰 选择节点
-- DOMAIN-SUFFIX,push.apple.com,DIRECT
-- DST-PORT,5223,DIRECT
+
+# ==================== 💬 海外通讯推送 & NSE (Telegram / WhatsApp / X 前置走代理) ====================
+- DOMAIN-SUFFIX,t.me,🔰 选择节点
+- DOMAIN-SUFFIX,tdesktop.com,🔰 选择节点
+- DOMAIN-SUFFIX,telegra.ph,🔰 选择节点
+- DOMAIN-SUFFIX,telegram.me,🔰 选择节点
+- DOMAIN-SUFFIX,telegram.org,🔰 选择节点
+- DOMAIN-SUFFIX,telesco.pe,🔰 选择节点
+- IP-CIDR,91.105.192.0/23,🔰 选择节点,no-resolve
+- IP-CIDR,91.108.4.0/22,🔰 选择节点,no-resolve
+- IP-CIDR,91.108.8.0/22,🔰 选择节点,no-resolve
+- IP-CIDR,91.108.12.0/22,🔰 选择节点,no-resolve
+- IP-CIDR,91.108.16.0/22,🔰 选择节点,no-resolve
+- IP-CIDR,91.108.56.0/22,🔰 选择节点,no-resolve
+- IP-CIDR,149.154.160.0/20,🔰 选择节点,no-resolve
+- IP-CIDR,185.76.151.0/24,🔰 选择节点,no-resolve
+- IP-CIDR6,2001:67c:4e8::/48,🔰 选择节点,no-resolve
+- IP-CIDR6,2001:b28:f23c::/47,🔰 选择节点,no-resolve
+- IP-CIDR6,2001:b28:f23f::/48,🔰 选择节点,no-resolve
+- IP-CIDR6,2a0a:f280::/32,🔰 选择节点,no-resolve
+- DOMAIN-SUFFIX,whatsapp.com,🔰 选择节点
+- DOMAIN-SUFFIX,whatsapp.net,🔰 选择节点
+- DOMAIN-SUFFIX,wa.me,🔰 选择节点
+- DOMAIN-SUFFIX,whatsapp-plus.info,🔰 选择节点
+- DOMAIN-SUFFIX,whatsapp-plus.me,🔰 选择节点
+- DOMAIN-SUFFIX,whatsapp-plus.net,🔰 选择节点
+- DOMAIN-SUFFIX,whatsappbrand.com,🔰 选择节点
+- DST-PORT,5222,🔰 选择节点
+- DOMAIN-SUFFIX,x.com,🔰 选择节点
+- DOMAIN-SUFFIX,twitter.com,🔰 选择节点
+- DOMAIN-SUFFIX,twimg.com,🔰 选择节点
+- DOMAIN-SUFFIX,t.co,🔰 选择节点
+- DOMAIN-SUFFIX,twitpic.com,🔰 选择节点
+- DOMAIN-SUFFIX,periscope.tv,🔰 选择节点
+- DOMAIN-SUFFIX,pscp.tv,🔰 选择节点
+
 - PROCESS-NAME,assistantd,🤖 Siri & Apple AI
 - PROCESS-NAME,generativeexperiencesd,🤖 Siri & Apple AI
 - PROCESS-NAME,modelmanagerd,🤖 Siri & Apple AI
@@ -296,7 +403,25 @@ rules:
 - DOMAIN-SUFFIX,oaistatic.com,🤖 Siri & Apple AI
 - DOMAIN-SUFFIX,oaiusercontent.com,🤖 Siri & Apple AI
 - DOMAIN-KEYWORD,openaicom,🤖 Siri & Apple AI
-# ==================== 🗺️ Apple Maps / Find My 地图与定位直连 (gspe1-ssl.ls.apple.com 已在上方优先走 Siri & Apple AI) ====================
+# ==================== 🗺️ Apple Maps / Find My / 定位 / 天气小组件直连 (gspe1-ssl.ls.apple.com 已在上方优先走 Siri & Apple AI) ====================
+- DOMAIN-SUFFIX,fmipmobile.icloud.com,DIRECT
+- DOMAIN-SUFFIX,fmfmobile.icloud.com,DIRECT
+- DOMAIN-SUFFIX,fmip.icloud.com,DIRECT
+- DOMAIN-SUFFIX,fmf.icloud.com,DIRECT
+- DOMAIN-SUFFIX,findmy.apple.com,DIRECT
+- DOMAIN-SUFFIX,gs-loc.apple.com,DIRECT
+- DOMAIN-SUFFIX,gs-loc-cn.apple.com,DIRECT
+- DOMAIN,cl1.apple.com,DIRECT
+- DOMAIN,cl2.apple.com,DIRECT
+- DOMAIN,cl3.apple.com,DIRECT
+- DOMAIN,cl4.apple.com,DIRECT
+- DOMAIN,cl5.apple.com,DIRECT
+- DOMAIN-SUFFIX,weather-data.apple.com,DIRECT
+- DOMAIN-SUFFIX,weather-analytics-events.apple.com,DIRECT
+- DOMAIN-SUFFIX,weather-map.apple.com,DIRECT
+- DOMAIN-SUFFIX,weather-map2.apple.com,DIRECT
+- DOMAIN-SUFFIX,weather-edge.apple.com,DIRECT
+- DOMAIN-SUFFIX,stocks-data-service.apple.com,DIRECT
 - DOMAIN-SUFFIX,ls.apple.com,DIRECT
 - DOMAIN-SUFFIX,ls-apple.com.akadns.net,DIRECT
 - DOMAIN-SUFFIX,apple-mapkit.com,DIRECT
@@ -7501,6 +7626,73 @@ rules:
 - DOMAIN-SUFFIX,on.epicgames.com,🔰 选择节点
 - DOMAIN-SUFFIX,oaistatic.com,🔰 选择节点
 - DOMAIN-SUFFIX,oaiusercontent.com,🔰 选择节点
+# ==================== 🇨🇳 国内高频软件直连加固 (微信 / QQ / 抖音 / 电商 / 社交) ====================
+- DOMAIN-SUFFIX,deepseek.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,weixin.qq.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,wx.qq.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,servicewechat.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,weixinbridge.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,wechatpay.cn,🇨🇳 国内网站
+- DOMAIN-SUFFIX,tenpay.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,qpic.cn,🇨🇳 国内网站
+- DOMAIN-SUFFIX,qlogo.cn,🇨🇳 国内网站
+- DOMAIN-SUFFIX,wxapp.tc.qq.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,qqmail.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,gtimg.cn,🇨🇳 国内网站
+- DOMAIN-SUFFIX,gtimg.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,idqqimg.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,myapp.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,myqcloud.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,qcloud.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,url.cn,🇨🇳 国内网站
+- DOMAIN-SUFFIX,imqq.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,douyinliving.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,douyinecmp.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,byteimg.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,bytegoofy.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,bytetos.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,bytedtos.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,pstatp.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,zjcdn.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,toutiao.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,ixigua.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,feishu.cn,🇨🇳 国内网站
+- DOMAIN-SUFFIX,taobao.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,tmall.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,alicdn.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,alipay.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,alipayobjects.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,alibaba.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,aliyun.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,aliyuncs.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,mmstat.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,tbcdn.cn,🇨🇳 国内网站
+- DOMAIN-SUFFIX,taobaocdn.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,xiaohongshu.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,xhscdn.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,xhslink.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,weibo.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,weibo.cn,🇨🇳 国内网站
+- DOMAIN-SUFFIX,weibocdn.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,sinaimg.cn,🇨🇳 国内网站
+- DOMAIN-SUFFIX,zhihu.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,zhimg.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,hdslb.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,bilivideo.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,bilivideo.cn,🇨🇳 国内网站
+- DOMAIN-SUFFIX,biliapi.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,jd.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,360buyimg.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,meituan.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,meituan.net,🇨🇳 国内网站
+- DOMAIN-SUFFIX,dianping.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,pinduoduo.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,yangkeduo.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,pddpic.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,163.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,126.net,🇨🇳 国内网站
+- DOMAIN-SUFFIX,netease.com,🇨🇳 国内网站
+- DOMAIN-SUFFIX,music.126.net,🇨🇳 国内网站
 - DOMAIN,app.adjust.com,🇨🇳 国内网站
 - DOMAIN-SUFFIX,googletraveladservices.com,🇨🇳 国内网站
 - DOMAIN,dl.google.com,🇨🇳 国内网站

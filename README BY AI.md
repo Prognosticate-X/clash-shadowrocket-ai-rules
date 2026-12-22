@@ -29,9 +29,9 @@
 
 | 文件 | 适用客户端 | 说明 |
 | --- | --- | --- |
-| `Merge.yaml` | Clash Verge Rev（mihomo 内核） | 「全局扩展覆写配置」，22 个策略组 + 9890+ 条规则 |
-| `SR Customized Config.conf` | Shadowrocket（iOS，推荐） | 轻量实测版配置（V3.1），统一使用内置 `PROXY`，针对 Siri / Apple Intelligence、Apple Maps / Find My 与 APNs 推送做了实测优化 |
-| `Shadowrocket CC.conf` | Shadowrocket（iOS） | 完整策略组版配置文件（`[General]` / `[Rule]` / `[Proxy Group]`），21 个策略组 + 9923 条规则 |
+| `Merge.yaml` | Clash Verge Rev（mihomo 内核） | 「全局扩展覆写配置」，22 个策略组 + 10000+ 条规则（已加固国内高频软件 `fake-ip-filter` 与海外通讯推送规则） |
+| `SR Customized Config.conf` | Shadowrocket（iOS，唯一推荐） | 轻量实测版配置（V3.2），统一使用内置 `PROXY`，针对 Siri / Apple Intelligence、Apple Maps / Find My、全平台推送（APNs + Telegram/WhatsApp/X NSE）与国内高频软件做了实测优化 |
+| `Shadowrocket CC.conf` | ~~Shadowrocket（iOS）~~ | **⚠️ 已停用 / 不再维护（仅历史归档）**，iOS 请统一使用 `SR Customized Config.conf` |
 
 两份文件的分流意图一致，差异只在客户端语法与少量平台专有规则：
 
@@ -73,10 +73,9 @@
 
 ### Shadowrocket（iOS）
 
-1. 把 `Shadowrocket CC.conf` 传到手机（AirDrop / 文件 App / 剪贴板粘贴）
-2. Shadowrocket → **配置** → 添加配置 → 选择该 `.conf` 文件
-3. 选中该配置使其生效（文件内没有 `[Proxy]` 段，节点使用你当前订阅里的节点）
-4. 首页开启代理，策略组里选 `🔰 选择节点` 与对应国家组
+1. 把 `SR Customized Config.conf` 传到手机（AirDrop / 文件 App / 剪贴板粘贴）（原 `Shadowrocket CC.conf` 已停用）
+2. Shadowrocket → **配置** → 添加配置 → 选择该 `.conf` 文件并点 **使用配置**
+3. 首页选择节点、全局路由设为 **配置（Config）** 并开启代理；建议同时开启 **设置 → 按需连接（Connect On Demand）** 以在重启解锁后自动拉起 VPN
 
 ---
 
@@ -258,6 +257,21 @@ A：不会。国内域名有直连规则，未命中的域名由 `GEOIP,CN` 兜�
 ---
 
 ## 更新日志
+
+### 2026-12-22（V3.2）
+
+- **全平台通知推送加固**（`SR Customized Config.conf`、`Merge.yaml`）：
+  - 补全 APNs 端点（`courier.push.apple.com`、`init.push.apple.com`、`DST-PORT,2197`）并清理 `Merge.yaml` 中的重复 APNs 条目
+  - 前置 **Telegram**（域名 + 全量 IPv4/IPv6 CIDR `no-resolve`）、**WhatsApp**（域名 + `fbcdn.net` + `DST-PORT,5222`）与 **X / Twitter**（`x.com` / `twitter.com` / `twimg.com` / `t.co`）代理规则，确保后台 NSE 通知服务扩展秒开不超时
+  - `SR Customized Config.conf` 10 段补齐 `Twitter.list` 与 `Whatsapp.list` 远程规则集
+- **国内高频软件分流加固**（`SR Customized Config.conf`、`Merge.yaml`）：
+  - 内联加固微信、QQ/腾讯系、抖音/字节系、淘宝/支付宝、小红书、微博、知乎、B站、京东、美团、拼多多、网易等高频直连域名
+  - `SR Customized Config.conf` 新增 `always-real-ip` 并扩充 `skip-proxy`；`Merge.yaml` 扩充 `dns.fake-ip-filter` 并设置 `profile.store-fake-ip: false`
+  - 移除 `SR Customized Config.conf` 中可能误伤抖音静态资源的 `sf3-ttcdn-tos.pstatp.com` 拦截规则
+- **修复 Find My / 天气等系统小组件在 VPN 下无法刷新**（`SR Customized Config.conf`、`Merge.yaml`）：
+  - 在 `fake-ip-filter` / `always-real-ip` / `skip-proxy` 中精准加入 Find My、CoreLocation 定位、高德/苹果地图直连子域、天气/股市小组件与 `*.icloud.com.cn`，并前置对应 `DIRECT` 规则
+  - 严格避开 `gspe1-ssl.ls.apple.com`、`gateway.icloud.com`、`mask*.icloud.com`、`guzzoni.apple.com` 等 Siri / Apple Intelligence 端点（不使用 `*.icloud.com` / `*.ls.apple.com` 泛通配），确保 100% 不影响 Siri AI
+- **标记归档**：将 `Shadowrocket CC.conf` 标注为已停用 / 不再维护
 
 ### 2026-11-27（V3.0）
 
