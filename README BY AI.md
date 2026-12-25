@@ -258,6 +258,13 @@ A：不会。国内域名有直连规则，未命中的域名由 `GEOIP,CN` 兜�
 
 ## 更新日志
 
+### 2026-12-25（V3.3）
+
+- **新增中国大陆政务网站强制直连与真实 IP 解析**（`SR Customized Config.conf`、`Merge.yaml`）：
+  - 新增 `DOMAIN-SUFFIX,gov.cn,DIRECT`，全量覆盖全国各级政府机关网站（国务院、国家与各省市电子税务局、市场监督管理/工商、国家企业信用信息公示系统、公安交管 `122.gov.cn`、人社/医保、海关、法院/检察院、各省市政务服务网等）
+  - 补充非 `.gov.cn` 的官方政务、财税发票（航信/诺诺/百望/51发票）、央行征信（`pbccrc.org.cn`）、金融信息披露、国际贸易单一窗口（`singlewindow.cn`）、铁路 `12306.cn`、学信网/人事考试网、中国法院网，以及各地政务/税务/工商 CA 数字证书机构（CFCA / BJCA / SHECA / GDCA / SZCA / NETCA 等）强制直连
+  - 同步在 `SR Customized Config.conf`（`skip-proxy` & `always-real-ip`）与 `Merge.yaml`（`dns.fake-ip-filter`）中加入 `*.gov.cn` 及核心政务/CA 域名，避免 Fake-IP 引发电子税务局与 UKey/证书登录失败
+
 ### 2026-12-22（V3.2）
 
 - **全平台通知推送加固**（`SR Customized Config.conf`、`Merge.yaml`）：

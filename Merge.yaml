@@ -17,6 +17,21 @@ dns:
   - '*.push.apple.com'
   - 'courier.push.apple.com'
   - 'init.push.apple.com'
+  # 中国大陆政务网站 / 税务 / 工商 / 公共服务 / CA 数字证书真实 IP 直解析
+  - '*.gov.cn'
+  - '*.edu.cn'
+  - '*.pbccrc.org.cn'
+  - '*.12306.cn'
+  - '*.chsi.com.cn'
+  - '*.neea.cn'
+  - '*.cpta.com.cn'
+  - '*.singlewindow.cn'
+  - '*.cfca.com.cn'
+  - '*.bjca.org.cn'
+  - '*.sheca.com'
+  - '*.gdca.com.cn'
+  - '*.szca.com'
+  - '*.netca.net'
   # 苹果 Find My / 定位 / 地图直连子域 / 天气小组件 (严格避开 gspe1-ssl.ls.apple.com 与 gateway/mask.icloud.com 等 Siri AI 端点)
   - 'fmipmobile.icloud.com'
   - 'fmfmobile.icloud.com'
@@ -428,6 +443,41 @@ rules:
 - DOMAIN-SUFFIX,autonavi.com,DIRECT
 - DOMAIN-SUFFIX,amap.com,DIRECT
 - DOMAIN-SUFFIX,apple-dns.net,DIRECT
+# ==================== 🏛️ 中国大陆政务网站 / 税务 / 工商 / 公共服务与 CA 认证强制直连 ====================
+- DOMAIN-SUFFIX,gov.cn,DIRECT
+- DOMAIN-SUFFIX,aisino.com,DIRECT
+- DOMAIN-SUFFIX,nuonuo.com,DIRECT
+- DOMAIN-SUFFIX,baiwang.com,DIRECT
+- DOMAIN-SUFFIX,51fapiao.cn,DIRECT
+- DOMAIN-SUFFIX,fapiao.com,DIRECT
+- DOMAIN-SUFFIX,tax.org.cn,DIRECT
+- DOMAIN-SUFFIX,pbccrc.org.cn,DIRECT
+- DOMAIN-SUFFIX,cninfo.com.cn,DIRECT
+- DOMAIN-SUFFIX,chinaclear.cn,DIRECT
+- DOMAIN-SUFFIX,sse.com.cn,DIRECT
+- DOMAIN-SUFFIX,szse.cn,DIRECT
+- DOMAIN-SUFFIX,bse.cn,DIRECT
+- DOMAIN-SUFFIX,singlewindow.cn,DIRECT
+- DOMAIN-SUFFIX,cnca.cn,DIRECT
+- DOMAIN-SUFFIX,12306.cn,DIRECT
+- DOMAIN-SUFFIX,chinapost.com.cn,DIRECT
+- DOMAIN-SUFFIX,ems.com.cn,DIRECT
+- DOMAIN-SUFFIX,chinacourt.org,DIRECT
+- DOMAIN-SUFFIX,chinalaw.org.cn,DIRECT
+- DOMAIN-SUFFIX,edu.cn,DIRECT
+- DOMAIN-SUFFIX,chsi.com.cn,DIRECT
+- DOMAIN-SUFFIX,neea.cn,DIRECT
+- DOMAIN-SUFFIX,cpta.com.cn,DIRECT
+- DOMAIN-SUFFIX,cfca.com.cn,DIRECT
+- DOMAIN-SUFFIX,bjca.org.cn,DIRECT
+- DOMAIN-SUFFIX,sheca.com,DIRECT
+- DOMAIN-SUFFIX,gdca.com.cn,DIRECT
+- DOMAIN-SUFFIX,szca.com,DIRECT
+- DOMAIN-SUFFIX,netca.net,DIRECT
+- DOMAIN-SUFFIX,itrus.com.cn,DIRECT
+- DOMAIN-SUFFIX,scca.com.cn,DIRECT
+- DOMAIN-SUFFIX,zjca.com.cn,DIRECT
+- DOMAIN-SUFFIX,jsca.com.cn,DIRECT
 - DOMAIN-SUFFIX,instagram.com,🔰 选择节点
 - DOMAIN-SUFFIX,cdninstagram.com,🔰 选择节点
 - DOMAIN-KEYWORD,instagram,🔰 选择节点
